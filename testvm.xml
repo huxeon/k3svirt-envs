@@ -1,0 +1,18 @@
+<domain type='qemu'>
+    <name>vm</name>
+    <memory unit='MiB'>1024</memory>
+    <vcpu placement='static'>1</vcpu>
+    <os>
+        <type>hvm</type>
+        <boot dev='hd' />
+    </os>
+    <devices>
+        <emulator>/usr/bin/qemu-system-x86_64</emulator>
+        <disk type='file' device='disk'>
+            <driver name='qemu' type='qcow2' />
+            <source file='/mnt/disk/vm.qcow2' />
+            <target dev='vda' bus='virtio' />
+        </disk>
+    </devices>
+</domain>
+

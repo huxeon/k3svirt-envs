@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: play
+spec:
+  containers:
+  - command:
+    - tail
+    - -f
+    - /dev/null
+    name: virt-launcher
+    image: k3svirt/k3s-virt:1.0
+    volumeMounts:
+    - mountPath: /mnt/disk
+      name: share
+    - mountPath: /var/run/libvirt
+      name: libvirt
+    - mountPath: /k3svirt
+      name: k3svirt
+  initContainers:
+  - command:
+    - cp
+    - /disk/vm.qcow2
+    - /share/vm.qcow2
+    name: virt-init
+    image: k3svirt/debian:bookworm
+    volumeMounts:
+    - mountPath: /share
+      name: share
+  volumes:
+  - emptyDir: {}
+    name: share
+  - emptyDir: {}
+    name: libvirt
+  - hostPath:
+      path: /home/baiyel/learn/k3svirt
+      type: Directory
+    name: k3svirt
