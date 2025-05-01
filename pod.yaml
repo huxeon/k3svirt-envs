@@ -9,29 +9,29 @@ spec:
     - -f
     - /dev/null
     name: virt-launcher
-    image: k3svirt/k3s-virt:1.0
+    image: k3svirt/k3s-virt:1.8
     volumeMounts:
-    - mountPath: /mnt/disk
-      name: share
-    - mountPath: /var/run/libvirt
-      name: libvirt
+    - mountPath: /mnt/system
+      name: system
     - mountPath: /k3svirt
       name: k3svirt
+    securityContext:
+      capabilities:
+        add:
+        - NET_ADMIN
   initContainers:
   - command:
     - cp
     - /disk/vm.qcow2
-    - /share/vm.qcow2
+    - /mnt/system/vm.qcow2
     name: virt-init
     image: k3svirt/debian:bookworm
     volumeMounts:
-    - mountPath: /share
-      name: share
+    - mountPath: /mnt/system
+      name: system
   volumes:
   - emptyDir: {}
-    name: share
-  - emptyDir: {}
-    name: libvirt
+    name: system
   - hostPath:
       path: /home/baiyel/learn/k3svirt
       type: Directory

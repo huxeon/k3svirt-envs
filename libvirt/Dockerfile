@@ -2,9 +2,14 @@
 
 FROM debian:bookworm-slim
 
-RUN apt-get update && \
+RUN sed -i 's/deb.debian.org/mirrors.ustc.edu.cn/g' /etc/apt/sources.list.d/debian.sources && \
+    apt-get update && \
     apt-get install --no-install-recommends -y \
-      libvirt-dev \
-      libvirt-clients \
-      libvirt-daemon-system \
-      qemu-system-x86
+            libvirt-dev \
+            libvirt-clients \
+            libvirt-daemon-system \
+            qemu-system-x86 \
+            iproute2 \
+            dnsmasq
+
+ADD startup.sh /config/startup.sh
