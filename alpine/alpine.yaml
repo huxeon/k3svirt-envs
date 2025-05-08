@@ -1,0 +1,40 @@
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test
+spec:
+  containers:
+  - command:
+    - tail
+    - -f
+    - /dev/null
+    name: virt-launcher
+    image: k3svirt/libvirt:1.7
+    volumeMounts:
+    - mountPath: /mnt/system
+      name: system
+    - mountPath: /k3svirt
+      name: k3svirt
+      readOnly: true
+    securityContext:
+      capabilities:
+        add:
+        - NET_ADMIN
+  initContainers:
+  - command:
+    - cp
+    - /disk/vm.qcow2
+    - /mnt/system/vm.qcow2
+    name: virt-init
+    image: k3svirt/alpine:3.21
+    volumeMounts:
+    - mountPath: /mnt/system
+      name: system
+  volumes:
+  - emptyDir: {}
+    name: system
+  - hostPath:
+      path: /home/baiyel/learn/k3svirt
+      type: Directory
+    name: k3svirt

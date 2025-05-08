@@ -9,7 +9,7 @@ spec:
     - -f
     - /dev/null
     name: libvirt
-    image: k3svirt/libvirt:1.6
+    image: k3svirt/libvirt:1.7
     volumeMounts:
     - mountPath: /mnt/system
       name: system

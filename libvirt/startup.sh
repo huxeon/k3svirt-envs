@@ -8,6 +8,7 @@ chmod 0666 /dev/net/tun
 
 iptables -t nat -A POSTROUTING -s 192.168.100.0/24 -o eth0 -j MASQUERADE
 iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 5557 -j ACCEPT
+iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 5558 -j ACCEPT
 iptables -t nat -A PREROUTING -i eth0 -j DNAT --to-destination 192.168.100.2
 iptables -A FORWARD -i eth0 -o br0 -m state --state RELATED,ESTABLISHED -j ACCEPT
 iptables -A FORWARD -i br0 -o eth0 -j ACCEPT

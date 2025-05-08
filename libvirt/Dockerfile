@@ -10,6 +10,7 @@ RUN sed -i 's/deb.debian.org/mirrors.ustc.edu.cn/g' /etc/apt/sources.list.d/debi
             libvirt-daemon-system \
             qemu-system-x86 \
             iproute2 \
-            dnsmasq
+            dnsmasq \
+            netcat-openbsd
 
 ADD startup.sh /config/startup.sh

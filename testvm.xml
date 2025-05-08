@@ -1,5 +1,5 @@
 <domain type='qemu'>
-  <name>vm</name>
+  <name>testvm</name>
   <memory unit='MiB'>1024</memory>
   <vcpu>1</vcpu>
   <os>

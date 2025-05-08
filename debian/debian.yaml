@@ -9,12 +9,13 @@ spec:
     - -f
     - /dev/null
     name: virt-launcher
-    image: k3svirt/k3s-virt:1.8
+    image: k3svirt/libvirt:1.7
     volumeMounts:
     - mountPath: /mnt/system
       name: system
     - mountPath: /k3svirt
       name: k3svirt
+      readOnly: true
     securityContext:
       capabilities:
         add:
